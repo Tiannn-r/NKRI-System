@@ -328,7 +328,7 @@
                 </div>
               </button>
 
-              <!-- 7. PENGATURAN DO & CLOUD -->
+              <!-- 7. PENGATURAN DO -->
               <button 
                 type="button" 
                 @click="switchTab('do_settings')"
@@ -337,7 +337,7 @@
               >
                 <div class="flex items-center space-x-2.5">
                   <i class="fa-solid fa-file-invoice text-sm w-4 text-center" :class="activeTab === 'do_settings' ? 'text-red-600' : 'text-slate-400 group-hover:text-slate-700'"></i>
-                  <span>Pengaturan DO & Cloud</span>
+                  <span>Pengaturan DO</span>
                 </div>
               </button>
 
@@ -441,7 +441,7 @@
                 <span v-else-if="activeTab === 'cleanup'">Pembersihan Database</span>
                 <span v-else-if="activeTab === 'errors'">Backend Error Logger</span>
                 <span v-else-if="activeTab === 'slow_queries'">Slow Query Monitor</span>
-                <span v-else-if="activeTab === 'do_settings'">Pengaturan DO & Cloud</span>
+                <span v-else-if="activeTab === 'do_settings'">Pengaturan DO</span>
               </h1>
             </div>
           </div>
@@ -1002,7 +1002,7 @@
                   </div>
 
                   <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <span class="text-xs text-slate-500 font-medium">{{ dashboardStats.delivery.cloudSynced }} Terunggah ke Cloud</span>
+                    <span class="text-xs text-slate-500 font-medium">{{ dashboardStats.delivery.totalDO }} Surat Jalan Terbit</span>
                     <a href="/delivery" target="_blank" class="text-xs font-bold text-red-600 hover:text-red-700 flex items-center gap-1">
                       <span>Buka Menu</span>
                       <i class="fa-solid fa-arrow-right text-[10px]"></i>
@@ -1963,50 +1963,12 @@
           </div>
 
           <!-- ================================================================= -->
-          <!-- 7. TAB PENGATURAN DO & CLOUDINARY                                 -->
+          <!-- 7. TAB PENGATURAN DO                                              -->
           <!-- ================================================================= -->
           <div v-else-if="activeTab === 'do_settings'" class="space-y-6">
             
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="max-w-3xl">
               
-              <!-- CLOUDINARY SETTINGS -->
-              <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-2xs space-y-4">
-                <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
-                  <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
-                    <i class="fa-solid fa-cloud-arrow-up"></i>
-                  </div>
-                  <div>
-                    <h3 class="font-extrabold text-sm text-slate-900">Integrasi Cloudinary PDF</h3>
-                    <p class="text-xs text-slate-400">Penyimpanan awan otomatis untuk dokumen Packing List & DO</p>
-                  </div>
-                </div>
-
-                <form @submit.prevent="saveCloudinarySettings" class="space-y-3 text-xs">
-                  <div class="space-y-1">
-                    <label class="font-bold text-slate-700">Cloud Name</label>
-                    <input type="text" v-model="cloudForm.cloud_name" required placeholder="Contoh: final-assembly-p9" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 focus:bg-white focus:outline-none">
-                  </div>
-                  <div class="space-y-1">
-                    <label class="font-bold text-slate-700">API Key</label>
-                    <input type="text" v-model="cloudForm.api_key" required placeholder="Contoh: 1234567890" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 focus:bg-white focus:outline-none">
-                  </div>
-                  <div class="space-y-1">
-                    <label class="font-bold text-slate-700">API Secret {{ cloudSettings.has_secret ? '(Tersimpan - Kosongkan jika tidak diubah)' : '' }}</label>
-                    <input type="password" v-model="cloudForm.api_secret" :required="!cloudSettings.has_secret" placeholder="API Secret..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 focus:bg-white focus:outline-none">
-                  </div>
-
-                  <div class="pt-2 flex items-center justify-between">
-                    <button type="button" @click="testCloudinaryConnection" :disabled="isTestingCloud" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 rounded-xl transition cursor-pointer">
-                      <i class="fa-solid fa-plug text-[11px] mr-1"></i>
-                      <span>{{ isTestingCloud ? 'Menguji...' : 'Uji Koneksi' }}</span>
-                    </button>
-                    <button type="submit" :disabled="isSavingCloud" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl transition cursor-pointer">
-                      <span>{{ isSavingCloud ? 'Menyimpan...' : 'Simpan Kredensial' }}</span>
-                    </button>
-                  </div>
-                </form>
-              </div>
-
               <!-- DO SETTINGS -->
               <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-2xs space-y-4">
                 <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
@@ -2458,7 +2420,7 @@
           qc: { total: 0, acc: 0, hold: 0, waiting: 0 },
           warehouse: { totalDocs: 0, acceptedSets: 0, declinedSets: 0, totalReceipts: 0 },
           reassembly: { notDispatched: 0, dispatched: 0, pendingRU: 0 },
-          delivery: { totalDO: 0, totalCrates: 0, totalBoxes: 0, shippedSNCount: 0, cloudSynced: 0 },
+          delivery: { totalDO: 0, totalCrates: 0, totalBoxes: 0, shippedSNCount: 0 },
           pipeline: { readyToShip: 0 },
           times: {
             avgAssyMinutesToday: 0,
@@ -3398,7 +3360,6 @@
             dashboardStats.value.delivery.totalCrates = totalCrates;
             dashboardStats.value.delivery.totalBoxes = totalBoxes;
             dashboardStats.value.delivery.shippedSNCount = totalShippedSNs;
-            dashboardStats.value.delivery.cloudSynced = dos.filter(d => Boolean(d.cloud_pdf_url)).length;
 
             // 7. Ready to Ship (Lolos Gudang belum masuk DO)
             dashboardStats.value.pipeline.readyToShip = Math.max(0, whAccepted - totalShippedSNs);
@@ -3572,11 +3533,6 @@
         const anomalyPerPage = 20;
 
         const doSettings = ref({});
-        const cloudSettings = ref({ cloud_name: '', api_key: '', has_secret: false, configured: false });
-        const cloudForm = ref({ cloud_name: '', api_key: '', api_secret: '' });
-        const isTestingCloud = ref(false);
-        const isSavingCloud = ref(false);
-        const cloudTestResult = ref(null);
 
         const usersList = ref([]);
         const loadingUsers = ref(false);
@@ -3778,7 +3734,6 @@
             fetchSlowQueries();
           } else if (activeTab.value === 'do_settings') {
             fetchDoSettings();
-            fetchCloudinarySettings();
           }
         };
 
@@ -4013,7 +3968,7 @@
           }
         };
 
-        // Module Methods: DO & Cloudinary Settings
+        // Module Methods: DO Settings
         const fetchDoSettings = async () => {
           try {
             const res = await fetch('/api/admin/cms/do-settings');
@@ -4034,59 +3989,6 @@
             else triggerToast('Gagal', data.error, 'error');
           } catch (e) {
             triggerToast('Error', e.message, 'error');
-          }
-        };
-
-        const fetchCloudinarySettings = async () => {
-          try {
-            const res = await fetch('/api/admin/cloudinary/settings');
-            const data = await res.json();
-            if (data.ok && data.data) {
-              cloudSettings.value = data.data;
-              cloudForm.value.cloud_name = data.data.cloud_name || '';
-              cloudForm.value.api_key = data.data.api_key || '';
-              cloudForm.value.api_secret = '';
-            }
-          } catch (e) {}
-        };
-
-        const saveCloudinarySettings = async () => {
-          isSavingCloud.value = true;
-          try {
-            const res = await fetch('/api/admin/cloudinary/settings', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(cloudForm.value)
-            });
-            const data = await res.json();
-            if (data.ok) {
-              triggerToast('Berhasil', 'Kredensial Cloudinary berhasil disimpan.', 'success');
-              fetchCloudinarySettings();
-            } else {
-              triggerToast('Gagal', data.error, 'error');
-            }
-          } catch (e) {
-            triggerToast('Error', e.message, 'error');
-          } finally {
-            isSavingCloud.value = false;
-          }
-        };
-
-        const testCloudinaryConnection = async () => {
-          isTestingCloud.value = true;
-          try {
-            const res = await fetch('/api/admin/cloudinary/test', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(cloudForm.value)
-            });
-            const data = await res.json();
-            const msg = data.data?.message || data.message || (data.ok ? 'Koneksi Cloudinary berhasil.' : 'Koneksi gagal.');
-            triggerToast(data.ok ? 'Koneksi Berhasil' : 'Koneksi Gagal', msg, data.ok ? 'success' : 'error');
-          } catch (e) {
-            triggerToast('Koneksi Gagal', 'Gagal: ' + e.message, 'error');
-          } finally {
-            isTestingCloud.value = false;
           }
         };
 
@@ -4369,18 +4271,10 @@
           scanAnomalies,
           repairAnomalies,
 
-          // DO & Cloud Settings
+          // DO Settings
           doSettings,
           fetchDoSettings,
           saveDoSettings,
-          cloudSettings,
-          cloudForm,
-          isTestingCloud,
-          isSavingCloud,
-          cloudTestResult,
-          fetchCloudinarySettings,
-          saveCloudinarySettings,
-          testCloudinaryConnection,
 
           // Users Management
           usersList,

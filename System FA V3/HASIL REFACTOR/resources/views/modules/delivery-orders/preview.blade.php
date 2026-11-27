@@ -45,23 +45,6 @@
               </div>
             </div>
 
-            <!-- Notice Banner jika Cloudinary belum disetting -->
-            <div v-if="!doSettings.cloudinary?.configured"
-              class="bg-amber-50 border border-amber-300/80 rounded-xl p-3 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div class="flex items-center gap-2.5 text-amber-900">
-                <i class="fa-solid fa-triangle-exclamation text-amber-600 text-base shrink-0"></i>
-                <div>
-                  <span class="font-bold">Cloudinary Belum Dikonfigurasi!</span>
-                  <span class="text-amber-800 ml-1">QR Code Surat Jalan saat ini masih menggunakan link jaringan lokal kantor (Wi-Fi). Kredensial Cloudinary dikelola oleh Administrator di Portal Admin CMS.</span>
-                </div>
-              </div>
-              <a href="/admin" target="_blank"
-                class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition cursor-pointer self-start sm:self-auto shrink-0 flex items-center gap-1.5 shadow-2xs">
-                <i class="fa-solid fa-shield-halved"></i>
-                <span>Buka Portal Admin CMS</span>
-              </a>
-            </div>
-
             <!-- Selector Toolbar: Pilih DO, Jenis Dokumen, & Pilih Peti -->
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
               <!-- Select DO -->

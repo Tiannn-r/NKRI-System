@@ -10,17 +10,9 @@ use App\Models\PackingListBox;
 use App\Models\PackingListItem;
 use App\Models\DoSetting;
 use App\Models\Customer;
-use App\Services\CloudinaryService;
 
 class DeliveryOrderController extends Controller
 {
-    protected CloudinaryService $cloudinary;
-
-    public function __construct(CloudinaryService $cloudinary)
-    {
-        $this->cloudinary = $cloudinary;
-    }
-
     /**
      * Dashboard Stats DO: Total Rakit, Siap Kirim, Terkirim, Chart Good/Hold/Scrap
      */
@@ -849,40 +841,8 @@ class DeliveryOrderController extends Controller
         });
 
         $data['settings'] = $settings;
-        $data['settings']['cloudinary'] = $this->cloudinary->getPublicInfo();
 
         return $this->successResponse($data);
-    }
-
-    /**
-     * Upload Dokumen DO / PL PDF ke Cloudinary
-     */
-    public function uploadCloudPdf(Request $request)
-    {
-        $request->validate([
-            'do_id' => 'required|integer',
-            'pdf_base64' => 'required|string',
-        ]);
-
-        $do = DeliveryOrder::findOrFail($request->do_id);
-        $publicId = 'DO_' . str_replace(['/', '\\'], '_', $do->do_number);
-
-        $result = $this->cloudinary->uploadPdf($request->pdf_base64, $publicId);
-
-        if ($result && !empty($result['secure_url'])) {
-            $do->update([
-                'cloud_pdf_url' => $result['secure_url'],
-                'cloud_public_id' => $result['public_id'],
-                'cloud_uploaded_at' => now(),
-            ]);
-
-            return $this->successResponse([
-                'cloud_pdf_url' => $do->cloud_pdf_url,
-                'cloud_uploaded_at' => $do->cloud_uploaded_at,
-            ], 'Dokumen PDF berhasil diunggah ke Cloudinary.');
-        }
-
-        return $this->errorResponse('Gagal mengunggah dokumen ke Cloudinary.');
     }
 
     /**
@@ -969,10 +929,6 @@ class DeliveryOrderController extends Controller
         $doId = $request->input('id');
         $do = DeliveryOrder::findOrFail($doId);
 
-        if ($do->cloud_public_id) {
-            $this->cloudinary->deleteFile($do->cloud_public_id);
-        }
-
         // Lepaskan seluruh Standalone Packing Labels yang pernah dikonsumsi oleh DO ini
         DB::table('standalone_packing_labels')
             ->where('delivery_order_id', $doId)
@@ -994,32 +950,6 @@ class DeliveryOrderController extends Controller
     {
         $id = $request->input('id') ?: $request->input('do_id');
         return $this->show($id);
-    }
-
-    /**
-     * Hapus PDF Cloudinary dari Delivery Order
-     */
-    public function deleteCloudPdf(Request $request)
-    {
-        $doId = $request->input('do_id') ?: $request->input('id');
-        $do = DeliveryOrder::find($doId);
-        if ($do && $do->cloud_public_id) {
-            $this->cloudinary->deleteFile($do->cloud_public_id);
-            $do->update([
-                'cloud_pdf_url' => null,
-                'cloud_public_id' => null,
-                'cloud_uploaded_at' => null,
-            ]);
-        }
-        return $this->successResponse(null, 'PDF Cloud berhasil dihapus.');
-    }
-
-    /**
-     * Informasi Status Konfigurasi Cloudinary
-     */
-    public function cloudinarySettings()
-    {
-        return $this->successResponse($this->cloudinary->getPublicInfo());
     }
 
     /**
@@ -1495,19 +1425,6 @@ class DeliveryOrderController extends Controller
 
         DB::table('standalone_packing_labels')->where('id', $id)->delete();
         return response()->json(['ok' => true, 'message' => 'Label Packing List berhasil dihapus!']);
-    }
-
-    /**
-     * Test Koneksi Cloudinary
-     */
-    public function cloudinaryTest(Request $request)
-    {
-        $url = env('CLOUDINARY_URL', '');
-        return response()->json([
-            'ok' => true,
-            'message' => 'Layanan Cloudinary siap.',
-            'configured' => !empty($url),
-        ]);
     }
 }
 

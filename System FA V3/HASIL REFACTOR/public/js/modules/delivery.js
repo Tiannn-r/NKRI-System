@@ -577,30 +577,9 @@
           crate_capacity: 20,
           box_capacity: 10,
           do_sequence_offset: 4,
-          do_offset_month: '10/2026',
-          cloudinary: {
-            configured: false,
-            cloud_name: '',
-            folder: 'nkri-pl',
-            api_key_masked: '',
-            has_secret: false,
-            base_delivery_url: ''
-          }
+          do_offset_month: '10/2026'
         });
         const isSavingDOSettings = ref(false);
-        const cloudForm = ref({
-          cloud_name: '',
-          api_key: '',
-          api_secret: '',
-          folder: 'nkri-pl'
-        });
-        const showCloudSecret = ref(false);
-        const isTestingCloud = ref(false);
-        const cloudTestResult = ref(null);
-        const isSavingCloudSettings = ref(false);
-        const isUploadingCloudPdf = ref({});
-        const isBatchSyncingCloud = ref(false);
-        const batchSyncProgress = ref({ total: 0, current: 0, success: 0, fail: 0 });
 
         // ===================================================================
         // STANDALONE PACKING LABELS (LABEL PACKING LIST MANDIRI)
@@ -1124,49 +1103,17 @@
           return Math.ceil(qty / 10) || 0;
         };
 
-        const buildPLCloudSlug = (doNumber) => {
-          const base = (doNumber || '').trim().replace(/\/SJ\//g, '/PL/');
-          const slug = base.replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
-          return slug || 'packing-list';
-        };
-
         const getDOTrackingFullUrl = (doItemOrNumber) => {
           let doNumber = '';
-          let cloudUrl = '';
           if (typeof doItemOrNumber === 'object' && doItemOrNumber !== null) {
             doNumber = doItemOrNumber.do_number || '';
-            cloudUrl = doItemOrNumber.cloud_pdf_url || doItemOrNumber.cloud_qr_url || '';
           } else {
             doNumber = (doItemOrNumber || '').trim();
           }
 
-          // Coba cari cloudUrl dari objek aktif jika yang dikirim hanya nomor DO
-          if (!cloudUrl && doNumber) {
-            if (previewDOData.value?.do_number === doNumber && previewDOData.value?.cloud_pdf_url) {
-              cloudUrl = previewDOData.value.cloud_pdf_url;
-            } else if (activePrintDO.value?.do_number === doNumber && activePrintDO.value?.cloud_pdf_url) {
-              cloudUrl = activePrintDO.value.cloud_pdf_url;
-            } else if (Array.isArray(doList.value)) {
-              const matched = doList.value.find(d => d.do_number === doNumber);
-              if (matched?.cloud_pdf_url) {
-                cloudUrl = matched.cloud_pdf_url;
-              }
-            }
-          }
+          if (!doNumber) return '/tracking_pl.html';
 
-          if (!doNumber && !cloudUrl) return '/tracking_pl.html';
-
-          // 1. Prioritaskan URL file PDF di Cloudinary jika sudah ada atau terkonfigurasi
-          if (cloudUrl) return cloudUrl;
-
-          const cld = doSettings.value?.cloudinary;
-          if (cld && cld.configured && cld.cloud_name) {
-            const folder = (cld.folder || 'nkri-pl').replace(/^\/+|\/+$/g, '');
-            const slug = buildPLCloudSlug(doNumber);
-            return `https://res.cloudinary.com/${cld.cloud_name}/image/upload/${folder}/${slug}.pdf`;
-          }
-
-          // 2. Fallback ke URL LAN / WAN tracking
+          // URL LAN / WAN tracking
           let baseUrl = (doSettings.value?.tracking_base_url || '').trim();
           if (!baseUrl) {
             const port = window.location.port || '8000';
@@ -1553,170 +1500,6 @@
           return fullHtml;
         };
 
-        const uploadDOPackingListToCloud = async (doItemOrId) => {
-          let doData = null;
-          let doId = null;
-          if (typeof doItemOrId === 'object' && doItemOrId !== null) {
-            doData = doItemOrId;
-            doId = doItemOrId.id;
-          } else {
-            doId = doItemOrId;
-          }
-          if (!doId) return false;
-
-          isUploadingCloudPdf.value[doId] = true;
-          try {
-            // Ambil detail lengkap jika crates belum ada
-            if (!doData || !doData.crates || doData.crates.length === 0) {
-              const res = await fetchAPI(`/delivery-orders/detail?id=${doId}`);
-              if (res && res.data) {
-                doData = res.data;
-              }
-            }
-            if (!doData) throw new Error('Data DO tidak ditemukan');
-
-            // Kirim permintaan upload langsung ke backend (backend akan menghasilkan PDF resmi via ReportLab langsung dari database)
-            const uploadRes = await fetchAPI('/delivery-orders/cloud-pdf', {
-              method: 'POST',
-              body: JSON.stringify({
-                do_id: doId
-              })
-            });
-
-            if (uploadRes && uploadRes.ok) {
-              triggerToast('Cloudinary Tersinkron', `PDF Packing List ${doData.do_number} berhasil diunggah (${Math.round((uploadRes.bytes || 0) / 1024)} KB)!`, 'success');
-              // Update status lokal
-              if (doData) {
-                doData.cloud_pdf_url = uploadRes.cloud_pdf_url;
-                doData.cloud_version = uploadRes.cloud_version;
-                doData.cloud_public_id = uploadRes.cloud_public_id;
-              }
-              if (previewDOData.value && previewDOData.value.id === doId) {
-                previewDOData.value.cloud_pdf_url = uploadRes.cloud_pdf_url;
-                renderDOTrackingQRCode('do-sj-qr-preview', previewDOData.value);
-              }
-              await loadDeliveryOrders();
-              return true;
-            } else {
-              triggerToast('Gagal Unggah Cloud', uploadRes?.error || 'Gagal mengunggah file ke Cloudinary', 'error');
-              return false;
-            }
-          } catch (err) {
-            console.error('Upload to Cloudinary error:', err);
-            triggerToast('Error Cloudinary', err.message || 'Gagal memproses upload PDF', 'error');
-            return false;
-          } finally {
-            isUploadingCloudPdf.value[doId] = false;
-          }
-        };
-
-        const syncAllDOsToCloud = async () => {
-          if (!doSettings.value?.cloudinary?.configured) {
-            triggerToast('Perhatian', 'Kredensial Cloudinary belum dikonfigurasi. Silakan isi di tab Pengaturan terlebih dahulu.', 'warn');
-            doSubTab.value = 'settings';
-            return;
-          }
-
-          let pendingDOs = (doList.value || []).filter(d => !d.cloud_pdf_url);
-          let isReSync = false;
-          if (pendingDOs.length === 0) {
-            const reOk = await showConfirmCard({
-              title: 'Unggah Ulang Semua ke Cloudinary',
-              message: 'Semua dokumen Surat Jalan sudah memiliki link cloud. Apakah Anda ingin mengunggah ulang (refresh/update) seluruh dokumen ke Cloudinary agar PDF terbarui?',
-              icon: 'fa-solid fa-rotate',
-              iconBg: 'bg-indigo-100 text-indigo-700',
-              confirmText: 'Ya, Unggah Ulang Semua',
-              confirmBtnClass: 'bg-indigo-600 hover:bg-indigo-700 text-white'
-            });
-            if (!reOk) return;
-            pendingDOs = doList.value || [];
-            isReSync = true;
-          } else {
-            const ok = await showConfirmCard({
-              title: 'Sinkronisasi Massal ke Cloudinary',
-              message: `Ditemukan ${pendingDOs.length} dokumen yang belum diunggah ke Cloudinary. Proses ini akan mengunggah seluruh dokumen secara berurutan agar dokumen Packing List dapat diakses publik dari luar jaringan. Lanjutkan?`,
-              icon: 'fa-solid fa-cloud-arrow-up',
-              iconBg: 'bg-indigo-100 text-indigo-700',
-              confirmText: 'Ya, Sinkronkan Sekarang',
-              confirmBtnClass: 'bg-indigo-600 hover:bg-indigo-700 text-white'
-            });
-            if (!ok) return;
-          }
-
-          isBatchSyncingCloud.value = true;
-          batchSyncProgress.value = { total: pendingDOs.length, current: 0, success: 0, fail: 0 };
-
-          for (const item of pendingDOs) {
-            batchSyncProgress.value.current++;
-            try {
-              const s = await uploadDOPackingListToCloud(item);
-              if (s) batchSyncProgress.value.success++;
-              else batchSyncProgress.value.fail++;
-            } catch (syncErr) {
-              console.error('Error saat sinkronisasi cloud:', syncErr);
-              batchSyncProgress.value.fail++;
-            }
-          }
-
-          isBatchSyncingCloud.value = false;
-          if (batchSyncProgress.value.success > 0) {
-            triggerToast('Sinkronisasi Selesai', `Berhasil mengunggah ${batchSyncProgress.value.success} dari ${pendingDOs.length} dokumen ke Cloudinary!`, 'success');
-          } else {
-            triggerToast('Gagal Sinkronisasi', `Gagal mengunggah dokumen ke Cloudinary. Periksa koneksi internet atau kredensial Cloudinary.`, 'error');
-          }
-          await loadDeliveryOrders();
-        };
-
-        const testCloudinaryConnection = async () => {
-          isTestingCloud.value = true;
-          cloudTestResult.value = null;
-          try {
-            const res = await fetchAPI('/cloudinary/test', {
-              method: 'POST',
-              body: JSON.stringify(cloudForm.value)
-            });
-            cloudTestResult.value = res;
-            if (res && res.ok) {
-              if (res.delivery_ok) {
-                triggerToast('Koneksi Berhasil!', res.note || 'Cloudinary aktif dan dapat diakses publik.', 'success');
-              } else {
-                triggerToast('Perhatian Pengaturan Akun', res.note || 'Upload berhasil, namun pengiriman PDF masih diblokir oleh Cloudinary.', 'warn');
-              }
-              await loadDOSettings();
-            } else {
-              triggerToast('Uji Koneksi Gagal', res?.error || 'Gagal menghubungi Cloudinary', 'error');
-            }
-          } catch (err) {
-            cloudTestResult.value = { ok: false, error: err.message };
-            triggerToast('Error Koneksi', err.message, 'error');
-          } finally {
-            isTestingCloud.value = false;
-          }
-        };
-
-        const saveCloudinarySettings = async () => {
-          isSavingCloudSettings.value = true;
-          try {
-            const res = await fetchAPI('/cloudinary/settings', {
-              method: 'POST',
-              body: JSON.stringify(cloudForm.value)
-            });
-            if (res && res.ok) {
-              triggerToast('Sukses', 'Pengaturan Cloudinary berhasil disimpan!', 'success');
-              if (res.data) {
-                doSettings.value.cloudinary = res.data;
-              }
-              await loadDOSettings();
-            } else {
-              triggerToast('Gagal', res?.error || 'Gagal menyimpan pengaturan Cloudinary', 'error');
-            }
-          } catch (err) {
-            triggerToast('Error', err.message, 'error');
-          } finally {
-            isSavingCloudSettings.value = false;
-          }
-        };
-
         const loadDOSettings = async () => {
           try {
             const res = await fetchAPI('/delivery-orders/settings');
@@ -1726,11 +1509,6 @@
               if (data.current_batch_number) {
                 doForm.value.batch_number = data.current_batch_number;
                 labelForm.value.batch_number = data.current_batch_number;
-              }
-              if (data.cloudinary) {
-                doSettings.value.cloudinary = data.cloudinary;
-                cloudForm.value.cloud_name = data.cloudinary.cloud_name || '';
-                cloudForm.value.folder = data.cloudinary.folder || 'nkri-pl';
               }
             }
           } catch (e) {
@@ -5031,11 +4809,6 @@
               await loadStandaloneLabels();
               await loadNextDONumber();
               await loadNextBatchNumber();
-
-              // Otomatis unggah Packing List ke Cloudinary jika sudah dikonfigurasi
-              if (doSettings.value?.cloudinary?.configured && lastPublishedDO.value?.id) {
-                uploadDOPackingListToCloud(lastPublishedDO.value).catch(e => console.error('Auto cloud upload error:', e));
-              }
             } else {
               triggerToast('Gagal Menerbitkan', data?.message || data?.error || 'Gagal menyimpan Delivery Order', 'error');
             }
@@ -5258,9 +5031,6 @@
       selectPlMode, isPlCardOpen, goToPlStep, onPlHeaderClick, plActiveStep,
       suratJalanInnerTab, sjMode, sjDeliverySeq, sjGeneratedId, sjDuplicateWarning, sjDuplicateMessage, isCheckingSjUnique, updateGeneratedSJNumber, checkSjUniqueness, selectSjMode,
       generateDefaultDONumber,
-      cloudForm, showCloudSecret, isTestingCloud, cloudTestResult, isSavingCloudSettings,
-      isUploadingCloudPdf, isBatchSyncingCloud, batchSyncProgress,
-      uploadDOPackingListToCloud, syncAllDOsToCloud, testCloudinaryConnection, saveCloudinarySettings,
       nkriLogoBase64, nkriLabelLogoBase64, nkriEmblemBase64, doSubTab, doTableDisplayMode, doSJCurrentPage, getSuratJalanVisibleCrates, doSettings, isSavingDOSettings, previewDOId, previewDocType, previewCrateIndex, previewDOData, isLoadingPreviewDO, previewCurrentCrate,
       previewPackingListSheets, previewPackingListSheetIndex, previewCurrentPackingListSheet, printPackingListSheets, getSheetPLNumber, renderDOTrackingQRCode, renderSNLabelQRCode, getDOTrackingFullUrl,
       standaloneLabelsList, isLoadingStandaloneLabels, isSavingStandaloneLabel, activeLabelCrateIndex, labelCratePage, labelCratesPerPage, totalLabelCratePages, pagedLabelCrates, setLabelCratePage, prevLabelCratePage, nextLabelCratePage, selectLabelCrate, prevLabelCrate, nextLabelCrate, quickJumpTarget, jumpToLabelCrate, onLabelCratePageInput, labelForm, lastSavedPLInfo, resetLabelForm, confirmResetLabelForm, syncLabelPackagingStructure, autoFillAvailableSNsForLabel, showLabelBulkModal, labelBulkRawText, labelBulkScope, labelBulkMode, openLabelBulkModal, closeLabelBulkModal, parsedLabelBulkSNs, labelBulkStats, applyLabelBulkData, loadStandaloneLabels, openStandaloneLabelsHistory, saveStandaloneLabel, printStandaloneLabel, deleteStandaloneLabel,

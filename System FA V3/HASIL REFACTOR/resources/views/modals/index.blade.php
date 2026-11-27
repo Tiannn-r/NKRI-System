@@ -4798,35 +4798,6 @@ K1101621
       </div>
     </div>
 
-    <!-- ================= FULLSCREEN MODAL PROSES SINKRONISASI CLOUDINARY ================= -->
-    <div v-if="isBatchSyncingCloud" style="display: none;" :style="{ display: isBatchSyncingCloud ? 'flex' : 'none' }"
-      class="fixed inset-0 z-[999999] items-center justify-center bg-slate-950/75 backdrop-blur-md p-4 select-none no-print">
-      <div
-        class="bg-white border border-slate-200 rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl space-y-5 text-center my-auto animate-in fade-in zoom-in-95 duration-200">
-        <div class="relative flex items-center justify-center">
-          <div
-            class="w-20 h-20 rounded-3xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center text-3xl shadow-inner mx-auto">
-            <i class="fa-solid fa-cloud-arrow-up fa-bounce"></i>
-          </div>
-        </div>
-        <div>
-          <h3 class="font-black text-slate-900 text-base sm:text-lg">Mengunggah ke Cloudinary</h3>
-          <p class="text-xs text-slate-500 mt-1 font-medium">
-            Memproses dokumen <strong class="text-indigo-600">{{ batchSyncProgress.current }}</strong> dari <strong>{{
-              batchSyncProgress.total }}</strong>
-          </p>
-        </div>
-        <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden p-0.5 border border-slate-200">
-          <div class="bg-gradient-to-r from-indigo-500 to-indigo-600 h-2 rounded-full transition-all duration-300"
-            :style="{ width: (batchSyncProgress.total > 0 ? (batchSyncProgress.current / batchSyncProgress.total * 100) : 0) + '%' }">
-          </div>
-        </div>
-        <p class="text-[11px] text-slate-400 font-mono">
-          <i class="fa-solid fa-spinner fa-spin mr-1"></i> Mengonversi dokumen ke PDF &amp; menyinkronkan cloud...
-        </p>
-      </div>
-    </div>
-
     <!-- ================= MODAL SUKSES PENERBITAN DELIVERY ORDER (OPSI CETAK DOKUMEN & LABEL) ================= -->
     <div v-if="showDOPostPublishModal && lastPublishedDO"
       class="modal-backdrop-full flex items-center justify-center p-3 sm:p-4 overflow-y-auto no-print">

@@ -171,14 +171,8 @@ Route::prefix('delivery-orders')->group(function () {
     Route::get('/export-data', [DeliveryOrderController::class, 'exportData']);
     Route::get('/settings', [AdminCmsController::class, 'getDoSettings']);
     Route::post('/settings', [AdminCmsController::class, 'updateDoSettings']);
-    Route::post('/cloud-pdf', [DeliveryOrderController::class, 'uploadCloudPdf']);
-    Route::post('/cloud-pdf/delete', [DeliveryOrderController::class, 'deleteCloudPdf']);
 });
 Route::get('/available-serial-numbers', [DeliveryOrderController::class, 'availableSerialNumbers']);
-Route::get('/cloudinary/settings', [DeliveryOrderController::class, 'cloudinarySettings']);
-Route::post('/cloudinary/settings', [AdminCmsController::class, 'updateCloudinarySettings']);
-Route::get('/cloudinary/test', [DeliveryOrderController::class, 'cloudinaryTest']);
-Route::post('/cloudinary/test', [DeliveryOrderController::class, 'cloudinaryTest']);
 
 // Standalone Packing Labels
 Route::prefix('packing-labels')->group(function () {
@@ -230,9 +224,4 @@ Route::prefix('admin')->group(function () {
     // Data Anomaly Scanner & 1-Click Auto Repair
     Route::get('/anomalies/scan', [DiagnosticController::class, 'scanAnomalies']);
     Route::post('/anomalies/repair', [DiagnosticController::class, 'autoRepairAnomalies']);
-
-    // Konfigurasi Kredensial Cloudinary (Terpusat di Admin CMS)
-    Route::get('/cloudinary/settings', [AdminCmsController::class, 'getCloudinarySettings']);
-    Route::post('/cloudinary/settings', [AdminCmsController::class, 'updateCloudinarySettings']);
-    Route::post('/cloudinary/test', [AdminCmsController::class, 'testCloudinary']);
 });

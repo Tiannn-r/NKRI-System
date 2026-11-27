@@ -1299,13 +1299,6 @@
                   dokumen DO</span>
               </div>
               <div class="flex items-center gap-2">
-                <button type="button" @click="syncAllDOsToCloud" :disabled="isBatchSyncingCloud"
-                  title="Unggah semua dokumen Packing List yang belum tersimpan di Cloudinary agar QR Code aktif di luar jaringan"
-                  class="bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 min-h-[38px] cursor-pointer shadow-xs">
-                  <i class="fa-solid fa-cloud-arrow-up text-xs" :class="{'fa-bounce': isBatchSyncingCloud}"></i>
-                  <span v-if="isBatchSyncingCloud" v-text="'Sinkron (' + batchSyncProgress.current + '/' + batchSyncProgress.total + ')...'"></span>
-                  <span v-else>Sinkron Cloud</span>
-                </button>
                 <button type="button" @click="exportDeliveryOrderExcel(null)"
                   title="Export Laporan Delivery Order ke format Excel (.xlsx) dengan 10 kolom standar"
                   class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 min-h-[38px] cursor-pointer shadow-xs">
@@ -1444,7 +1437,6 @@
                     <th class="p-3.5">Nomor Kontrak</th>
                     <th class="p-3.5 text-center w-28 whitespace-nowrap">Kuantitas</th>
                     <th class="p-3.5 text-center w-24 whitespace-nowrap">Peti</th>
-                    <th class="p-3.5 text-center w-28 whitespace-nowrap">Cloud PDF</th>
                     <th class="p-3.5 text-center w-36 whitespace-nowrap">Aksi</th>
                     <th class="p-3.5 text-center w-28 whitespace-nowrap">Jenis SJ</th>
                   </tr>
@@ -1476,33 +1468,6 @@
                         <template v-else-if="item.package_type === 'unit'">{{ getDOTotalQuantity(item) }} Satuan</template>
                         <template v-else>{{ getDOCrateCount(item) }} Peti</template>
                       </span>
-                    </td>
-                    <td class="p-3.5 text-center whitespace-nowrap">
-                      <!-- Cloud PDF Badge & Direct Actions -->
-                      <div v-if="item.cloud_pdf_url" class="inline-flex items-center gap-1">
-                        <a :href="item.cloud_pdf_url" target="_blank"
-                          title="Buka langsung file PDF di Cloudinary (Akses Publik / Handphone)"
-                          class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 px-2.5 py-1 rounded-lg font-bold text-[11px] inline-flex items-center gap-1 transition">
-                          <i class="fa-solid fa-cloud-arrow-down text-emerald-600"></i>
-                          <span>Tersedia</span>
-                        </a>
-                        <button type="button" @click="uploadDOPackingListToCloud(item)"
-                          :disabled="isUploadingCloudPdf[item.id]"
-                          title="Unggah Ulang / Perbarui file PDF Packing List ini ke Cloudinary"
-                          class="bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-700 border border-slate-200 px-2 py-1 rounded-lg font-bold text-[10px] inline-flex items-center transition cursor-pointer">
-                          <i class="fa-solid"
-                            :class="isUploadingCloudPdf[item.id] ? 'fa-spinner fa-spin' : 'fa-rotate-right'"></i>
-                        </button>
-                      </div>
-                      <div v-else>
-                        <button type="button" @click="uploadDOPackingListToCloud(item)"
-                          :disabled="isUploadingCloudPdf[item.id]" title="Unggah Packing List dokumen ini ke Cloudinary"
-                          class="bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 border border-slate-200 px-2 py-1 rounded-lg font-bold text-[10px] inline-flex items-center gap-1 transition cursor-pointer">
-                          <i class="fa-solid"
-                            :class="isUploadingCloudPdf[item.id] ? 'fa-spinner fa-spin' : 'fa-cloud-arrow-up'"></i>
-                          <span>{{ isUploadingCloudPdf[item.id] ? 'Unggah...' : 'Upload' }}</span>
-                        </button>
-                      </div>
                     </td>
                     <td class="p-3.5 text-center whitespace-nowrap">
                       <div class="flex items-center justify-center gap-1.5">
