@@ -839,8 +839,9 @@
         const formatDocDate = (dt) => {
           if (!dt) return '-';
           if (typeof dt === 'string') {
-            const clean = dt.split('T')[0];
-            if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) return clean;
+            const trimmed = dt.trim();
+            if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed;
+            if (/^\d{4}-\d{2}-\d{2}\s/.test(trimmed)) return trimmed.slice(0, 10);
           }
           const d = new Date(dt);
           if (isNaN(d.getTime())) return String(dt).split('T')[0] || String(dt);
@@ -3258,9 +3259,8 @@
           if (!item) return '';
           if (item.do_date) {
             const str = String(item.do_date).trim();
-            const matchIso = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
-            if (matchIso) {
-              return `${matchIso[1]}-${matchIso[2]}-${matchIso[3]}`;
+            if (/^\d{4}-\d{2}-\d{2}$/.test(str) || /^\d{4}-\d{2}-\d{2}\s/.test(str)) {
+              return str.slice(0, 10);
             }
             const months = {
               'januari': '01', 'februari': '02', 'maret': '03', 'april': '04',

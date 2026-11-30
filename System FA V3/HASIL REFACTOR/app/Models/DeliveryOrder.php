@@ -41,7 +41,7 @@ class DeliveryOrder extends Model
     ];
 
     protected $casts = [
-        'do_date' => 'date',
+        'do_date' => 'date:Y-m-d',
         'is_backdate' => 'boolean',
         'cloud_uploaded_at' => 'datetime',
     ];

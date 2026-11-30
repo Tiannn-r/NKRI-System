@@ -3,29 +3,26 @@
         <div v-if="(doSubTab === 'surat_jalan' || doSubTab === 'form') && suratJalanInnerTab === 'form'" class="w-full space-y-4 sm:space-y-5 animate-fadeIn">
 
           <!-- Inner Tab Switcher: Form vs Riwayat Surat Jalan -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="flex items-center gap-2.5">
-              <span class="w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center font-bold shadow-xs">
-                <i class="fa-solid fa-file-invoice text-sm"></i>
+              <span class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center font-bold shadow-2xs">
+                <i class="fa-solid fa-file-invoice text-xs"></i>
               </span>
-              <div>
-                <h3 class="font-black text-sm text-slate-900 leading-tight">Surat Jalan</h3>
-                <p class="text-[11px] text-slate-500">Penerbitan dokumen Surat Jalan dan alokasi unit pengiriman</p>
-              </div>
+              <h3 class="font-black text-sm text-slate-900 leading-tight">Surat Jalan</h3>
             </div>
 
-            <div class="flex items-center gap-2 self-start sm:self-auto">
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl self-start sm:self-auto">
               <button type="button" @click="suratJalanInnerTab = 'form'; doSubTab = 'surat_jalan'"
-                :class="suratJalanInnerTab === 'form' ? 'bg-red-600 text-white font-black shadow-md shadow-red-600/25 ring-2 ring-red-400/30' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold'"
-                class="px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer min-h-[38px]">
-                <i class="fa-solid fa-file-circle-plus"></i>
+                :class="suratJalanInnerTab === 'form' ? 'bg-red-600 text-white font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900 font-semibold'"
+                class="px-3.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer">
+                <i class="fa-solid fa-file-circle-plus text-[11px]"></i>
                 <span>Buat Surat Jalan</span>
               </button>
               <button type="button" @click="suratJalanInnerTab = 'history'; doSubTab = 'surat_jalan'; loadDOList()"
-                :class="suratJalanInnerTab === 'history' ? 'bg-red-600 text-white font-black shadow-md shadow-red-600/25 ring-2 ring-red-400/30' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold'"
-                class="px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer min-h-[38px]">
-                <i class="fa-solid fa-clock-rotate-left"></i>
-                <span>Riwayat Surat Jalan ({{ doList.length }})</span>
+                :class="suratJalanInnerTab === 'history' ? 'bg-red-600 text-white font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900 font-semibold'"
+                class="px-3.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer">
+                <i class="fa-solid fa-clock-rotate-left text-[11px]"></i>
+                <span>Riwayat ({{ doList.length }})</span>
               </button>
             </div>
           </div>
@@ -1169,244 +1166,163 @@
         <div v-if="(doSubTab === 'surat_jalan' && suratJalanInnerTab === 'history') || doSubTab === 'history'" class="space-y-4 animate-fadeIn">
 
           <!-- Top Inner Tab Switcher: Form vs Riwayat Surat Jalan -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="flex items-center gap-2.5">
-              <span class="w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center font-bold shadow-xs">
-                <i class="fa-solid fa-file-invoice text-sm"></i>
+              <span class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center font-bold shadow-2xs">
+                <i class="fa-solid fa-file-invoice text-xs"></i>
               </span>
-              <div>
-                <h3 class="font-black text-sm text-slate-900 leading-tight">Surat Jalan</h3>
-                <p class="text-[11px] text-slate-500">Riwayat seluruh surat jalan dan status pengiriman produk</p>
-              </div>
+              <h3 class="font-black text-sm text-slate-900 leading-tight">Riwayat Surat Jalan</h3>
             </div>
 
-            <div class="flex items-center gap-2 self-start sm:self-auto">
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl self-start sm:self-auto">
               <button type="button" @click="suratJalanInnerTab = 'form'; doSubTab = 'surat_jalan'"
-                class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer min-h-[38px]">
-                <i class="fa-solid fa-file-circle-plus"></i>
+                class="text-slate-600 hover:text-slate-900 font-semibold px-3.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer">
+                <i class="fa-solid fa-file-circle-plus text-[11px]"></i>
                 <span>Buat Surat Jalan</span>
               </button>
               <button type="button" @click="suratJalanInnerTab = 'history'; doSubTab = 'surat_jalan'; loadDOList()"
-                class="bg-red-600 text-white font-black shadow-md shadow-red-600/25 ring-2 ring-red-400/30 px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer min-h-[38px]">
-                <i class="fa-solid fa-clock-rotate-left"></i>
-                <span>Riwayat Surat Jalan ({{ doList.length }})</span>
+                class="bg-red-600 text-white font-bold shadow-2xs px-3.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer">
+                <i class="fa-solid fa-clock-rotate-left text-[11px]"></i>
+                <span>Riwayat ({{ doList.length }})</span>
               </button>
             </div>
           </div>
 
-          <!-- Search & Filter Bar -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5">
-            <!-- Filter Grid: Search, Lacak SN, Doc DO, Urutan, Tanggal Mulai, Tanggal Selesai -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <!-- Search & Filter Bar (Compact 2-Row Toolbar) -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-xs space-y-2.5">
+            <!-- Row 1: Cari DO, Lacak SN, Doc DO -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-end">
               <!-- Search query umum -->
-              <div class="lg:col-span-2">
-                <label class="block text-[10px] font-bold text-slate-500 mb-1">
-                  <i class="fa-solid fa-magnifying-glass mr-1"></i> Cari Data DO:
-                </label>
+              <div class="lg:col-span-4">
+                <label class="block text-[10px] font-bold text-slate-500 mb-1">Cari Data DO</label>
                 <div class="relative">
-                  <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
-                  <input type="text" v-model="doSearchText" placeholder="Cari nomor SJ, customer, kontrak..."
-                    class="w-full bg-slate-50 border border-slate-300 focus:border-red-600 focus:bg-white rounded-xl pl-8 pr-3 py-2 text-xs font-semibold text-slate-800 transition min-h-[38px]">
+                  <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                  <input type="text" v-model="doSearchText" placeholder="Nomor SJ, customer, kontrak..."
+                    class="w-full bg-slate-50 border border-slate-200 focus:border-slate-400 focus:bg-white rounded-xl pl-8 pr-3 py-1.5 text-xs font-medium text-slate-800 transition h-[36px]">
                 </div>
               </div>
 
               <!-- Lacak Serial Number Part 15 Langsung -->
-              <div class="lg:col-span-2">
-                <label class="block text-[10px] font-bold text-emerald-700 mb-1 flex items-center justify-between">
-                  <span><i class="fa-solid fa-barcode mr-1 text-emerald-600"></i> Lacak SN Part 15 (Tracking):</span>
-                  <span class="text-[9px] text-slate-400 font-normal">Tekan Enter / Klik Lacak</span>
-                </label>
+              <div class="lg:col-span-5">
+                <label class="block text-[10px] font-bold text-slate-500 mb-1">Lacak SN Part 15</label>
                 <div class="flex items-center gap-1.5">
                   <div class="relative flex-1">
-                    <i class="fa-solid fa-crosshairs absolute left-3 top-3 text-emerald-500 text-xs"></i>
+                    <i class="fa-solid fa-barcode absolute left-3 top-2.5 text-slate-400 text-xs"></i>
                     <input type="text" v-model="doSearchSN" @keyup.enter="trackSerialNumberDirect"
-                      placeholder="Input SN (FA-2610-001 / P9...)"
-                      class="w-full bg-emerald-50/50 border border-emerald-300 focus:border-emerald-600 focus:bg-white rounded-xl pl-8 pr-3 py-2 text-xs font-bold font-mono text-emerald-950 uppercase transition min-h-[38px]">
+                      placeholder="Masukkan SN (mis. M1105066)"
+                      class="w-full bg-slate-50 border border-slate-200 focus:border-emerald-600 focus:bg-white rounded-xl pl-8 pr-3 py-1.5 text-xs font-bold font-mono text-slate-800 uppercase transition h-[36px]">
                   </div>
                   <button type="button" @click="trackSerialNumberDirect" :disabled="isTrackingSN || !doSearchSN.trim()"
-                    class="bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 min-h-[38px] shadow-xs cursor-pointer whitespace-nowrap">
-                    <i class="fa-solid fa-magnifying-glass-location text-xs" :class="{'fa-spin': isTrackingSN}"></i>
+                    class="bg-slate-800 hover:bg-slate-900 disabled:opacity-40 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 h-[36px] cursor-pointer whitespace-nowrap">
+                    <i class="fa-solid fa-magnifying-glass-location text-[11px]" :class="{'fa-spin': isTrackingSN}"></i>
                     <span>Lacak</span>
                   </button>
                 </div>
               </div>
 
-              <!-- Filter Urutan Tanggal -->
-              <div>
-                <label class="block text-[10px] font-bold text-slate-500 mb-1">
-                  <i class="fa-solid fa-arrow-down-up-across-line mr-1 text-indigo-600"></i> Urutan Tanggal:
-                </label>
-                <div class="relative">
-                  <select v-model="doSortOrder"
-                    class="w-full appearance-none bg-white border border-slate-300 hover:border-slate-400 rounded-xl pl-3 pr-8 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 min-h-[38px] cursor-pointer shadow-2xs transition">
-                    <option value="desc">Terbaru (Paling Atas)</option>
-                    <option value="asc">Terlama (Paling Atas)</option>
-                  </select>
-                  <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2.5 text-slate-400">
-                    <i class="fa-solid fa-chevron-down text-[11px]"></i>
-                  </div>
-                </div>
-              </div>
-
               <!-- Filter Dokumen DO / Surat Jalan -->
-              <div>
-                <label class="block text-[10px] font-bold text-slate-500 mb-1">
-                  <i class="fa-solid fa-file-invoice mr-1 text-red-600"></i> Filter Doc DO:
-                </label>
+              <div class="sm:col-span-2 lg:col-span-3">
+                <label class="block text-[10px] font-bold text-slate-500 mb-1">Filter Doc DO</label>
                 <div class="relative">
                   <select v-model="doDocFilter"
-                    class="w-full appearance-none bg-white border border-slate-300 hover:border-slate-400 rounded-xl pl-3 pr-8 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-100 min-h-[38px] cursor-pointer shadow-2xs transition">
-                    <option value="">Semua Dokumen DO</option>
+                    class="w-full appearance-none bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-xl pl-3 pr-7 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-slate-400 focus:bg-white h-[36px] cursor-pointer transition">
+                    <option value="">Semua DO</option>
                     <option v-for="doc in distinctDODocNumbers" :key="doc" :value="doc">{{ doc }}</option>
                   </select>
                   <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2.5 text-slate-400">
-                    <i class="fa-solid fa-chevron-down text-[11px]"></i>
+                    <i class="fa-solid fa-chevron-down text-[10px]"></i>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Baris Tambahan: Tanggal Dari & Sampai -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-slate-100">
-              <!-- Filter Tanggal Dari -->
-              <div>
-                <label class="block text-[10px] font-bold text-slate-500 mb-1">
-                  <i class="fa-solid fa-calendar-day mr-1"></i> Tanggal Dari:
-                </label>
-                <input type="date" v-model="doStartDate"
-                  class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-900 font-semibold focus:outline-none focus:border-red-600 min-h-[38px]">
-              </div>
+            <!-- Row 2: Rentang Tanggal Inline + Reset + Export + Segarkan -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-semibold text-slate-500">Tanggal:</span>
+                  <input type="date" v-model="doStartDate" title="Tanggal Dari"
+                    class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs text-slate-700 font-medium focus:outline-none focus:border-slate-400 focus:bg-white h-[32px]">
+                  <span class="text-slate-400 text-xs">-</span>
+                  <input type="date" v-model="doEndDate" title="Tanggal Sampai"
+                    class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs text-slate-700 font-medium focus:outline-none focus:border-slate-400 focus:bg-white h-[32px]">
+                </div>
 
-              <!-- Filter Tanggal Sampai -->
-              <div>
-                <label class="block text-[10px] font-bold text-slate-500 mb-1">
-                  <i class="fa-solid fa-calendar-day mr-1"></i> Tanggal Sampai:
-                </label>
-                <input type="date" v-model="doEndDate"
-                  class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-900 font-semibold focus:outline-none focus:border-red-600 min-h-[38px]">
-              </div>
-            </div>
-
-            <!-- Action buttons row: Reset filter, Export Excel, Segarkan Data -->
-            <div class="flex items-center justify-between pt-2 border-t border-slate-100 flex-wrap gap-2">
-              <div class="flex items-center gap-2">
-                <button type="button" @click="resetDOFilter"
-                  class="bg-slate-100 hover:bg-slate-200 text-slate-600 px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
-                  <i class="fa-solid fa-rotate-left text-xs"></i>
-                  <span>Reset Filter</span>
+                <button v-if="doSearchText || doSearchSN || doStartDate || doEndDate || doDocFilter" type="button" @click="resetDOFilter"
+                  class="text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition flex items-center gap-1 h-[32px] cursor-pointer">
+                  <i class="fa-solid fa-xmark text-[10px]"></i>
+                  <span>Reset</span>
                 </button>
-                <span class="text-xs text-slate-400 font-medium">Ditemukan <strong>{{ filteredDOList.length }}</strong>
-                  dokumen DO</span>
               </div>
-              <div class="flex items-center gap-2">
+
+              <div class="flex items-center gap-1.5">
                 <button type="button" @click="exportDeliveryOrderExcel(null)"
-                  title="Export Laporan Delivery Order ke format Excel (.xlsx) dengan 10 kolom standar"
-                  class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 min-h-[38px] cursor-pointer shadow-xs">
-                  <i class="fa-solid fa-file-excel text-xs"></i>
-                  <span>Export Excel (.xlsx)</span>
+                  title="Export Laporan Delivery Order ke format Excel (.xlsx)"
+                  class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 h-[32px] cursor-pointer">
+                  <i class="fa-solid fa-file-excel text-emerald-600 text-xs"></i>
+                  <span>Export (.xlsx)</span>
                 </button>
-                <button type="button" @click="loadDOList"
-                  class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 min-h-[38px] cursor-pointer">
+                <button type="button" @click="loadDOList" title="Segarkan Data"
+                  class="bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 h-[32px] cursor-pointer">
                   <i class="fa-solid fa-rotate-right text-xs"></i>
-                  <span>Segarkan Data</span>
+                  <span class="hidden sm:inline">Segarkan</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- KARTU HASIL PELACAKAN SERIAL NUMBER (TRACKING RESULT CARD) -->
-          <div v-if="snTrackingResult" class="bg-gradient-to-r from-emerald-50 via-teal-50 to-blue-50 border-2 border-emerald-500/80 rounded-2xl p-4 sm:p-5 shadow-md animate-fadeIn relative space-y-3">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black shadow-md shadow-emerald-600/30 text-lg">
-                  <i class="fa-solid fa-box-check"></i>
-                </div>
-                <div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-600 text-white shadow-xs">
-                      HASIL PELACAKAN SERIAL NUMBER
-                    </span>
-                    <span class="text-sm font-mono font-black text-emerald-950 bg-white px-2.5 py-0.5 rounded-md border border-emerald-300">
-                      {{ snTrackingResult.serial_number }}
-                    </span>
-                  </div>
-                  <p class="text-xs text-slate-600 font-medium mt-0.5">
-                    Unit teridentifikasi pada database logistik pengiriman pabrik.
-                  </p>
-                </div>
-              </div>
-              <button type="button" @click="snTrackingResult = null" title="Tutup Hasil Pelacakan"
-                class="text-slate-400 hover:text-slate-600 w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white/80 transition cursor-pointer">
-                <i class="fa-solid fa-xmark text-sm"></i>
-              </button>
-            </div>
-
-            <!-- Grid 4 Kolom: Pengiriman Ke, Peti Ke, Dus Ke, Slot -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
-              <!-- Pengiriman ke-X -->
-              <div class="bg-white/95 backdrop-blur-xs border border-emerald-200 rounded-xl p-3 shadow-2xs">
-                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                  <i class="fa-solid fa-truck-fast text-emerald-600"></i> Pengiriman Ke:
-                </div>
-                <div class="text-lg font-black text-slate-900 mt-0.5">
-                  Pengiriman #{{ snTrackingResult.delivery_seq || 1 }}
-                </div>
-                <div class="text-[11px] text-slate-600 font-semibold truncate mt-0.5" :title="snTrackingResult.do_number">
-                  {{ snTrackingResult.do_number }}
-                </div>
+          <!-- KARTU HASIL PELACAKAN SERIAL NUMBER (COMPACT TRACKING BAR) -->
+          <div v-if="snTrackingResult" class="bg-white border border-emerald-300 border-l-4 border-l-emerald-600 rounded-2xl p-3.5 shadow-xs animate-fadeIn space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  Hasil Lacak SN
+                </span>
+                <span class="text-xs font-mono font-black text-slate-900 bg-slate-100 px-2.5 py-0.5 rounded-md">
+                  {{ snTrackingResult.serial_number }}
+                </span>
+                <span class="text-xs text-slate-500">
+                  • Penerima: <strong class="text-slate-800">{{ snTrackingResult.customer_name }}</strong>
+                </span>
               </div>
 
-              <!-- Peti ke-Y -->
-              <div class="bg-white/95 backdrop-blur-xs border border-teal-200 rounded-xl p-3 shadow-2xs">
-                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                  <i class="fa-solid fa-pallet text-teal-600"></i> Peti Ke:
-                </div>
-                <div class="text-lg font-black text-teal-800 mt-0.5">
-                  Peti #{{ snTrackingResult.crate_number || 1 }}
-                </div>
-                <div class="text-[11px] text-teal-700 font-mono font-bold truncate mt-0.5" :title="snTrackingResult.crate_id">
-                  ID: {{ snTrackingResult.crate_id }}
-                </div>
-              </div>
-
-              <!-- Dus ke-Z -->
-              <div class="bg-white/95 backdrop-blur-xs border border-blue-200 rounded-xl p-3 shadow-2xs">
-                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                  <i class="fa-solid fa-box text-blue-600"></i> Dus Ke:
-                </div>
-                <div class="text-lg font-black text-blue-800 mt-0.5">
-                  Dus #{{ snTrackingResult.box_number || 1 }}
-                </div>
-                <div class="text-[11px] text-blue-700 font-mono font-bold truncate mt-0.5" :title="snTrackingResult.box_id">
-                  ID: {{ snTrackingResult.box_id }}
-                </div>
-              </div>
-
-              <!-- Slot & Tanggal -->
-              <div class="bg-white/95 backdrop-blur-xs border border-amber-200 rounded-xl p-3 shadow-2xs">
-                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                  <i class="fa-solid fa-location-dot text-amber-600"></i> Posisi Slot:
-                </div>
-                <div class="text-lg font-black text-amber-700 mt-0.5">
-                  Slot #{{ snTrackingResult.slot_number || 1 }}
-                </div>
-                <div class="text-[11px] text-slate-500 font-semibold truncate mt-0.5">
-                  {{ snTrackingResult.do_date || snTrackingResult.customer_name }}
-                </div>
-              </div>
-            </div>
-
-            <!-- Footer Action Card -->
-            <div class="flex items-center justify-between pt-1 border-t border-emerald-200/60 text-xs">
-              <span class="text-[11px] text-slate-600 font-medium">
-                Penerima / Instansi: <strong class="text-slate-900">{{ snTrackingResult.customer_name }}</strong>
-              </span>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1.5">
                 <button v-if="snTrackingResult.delivery_id" type="button" @click="openDODetailView(snTrackingResult.delivery_id)"
-                  class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer">
-                  <i class="fa-solid fa-eye text-xs"></i>
-                  <span>Buka Dokumen DO</span>
+                  class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1 rounded-lg text-xs transition flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-eye text-[11px]"></i>
+                  <span>Buka DO</span>
                 </button>
+                <button type="button" @click="snTrackingResult = null" title="Tutup"
+                  class="text-slate-400 hover:text-slate-700 w-7 h-7 flex items-center justify-center rounded-lg hover:bg-slate-100 transition cursor-pointer">
+                  <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Grid 4 Kolom Ringkas -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
+                <div class="text-[10px] font-semibold text-slate-400 uppercase">Pengiriman</div>
+                <div class="text-sm font-black text-slate-900">Ke-{{ snTrackingResult.delivery_seq || 1 }}</div>
+                <div class="text-[11px] text-slate-600 font-mono truncate" :title="snTrackingResult.do_number">{{ snTrackingResult.do_number }}</div>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
+                <div class="text-[10px] font-semibold text-slate-400 uppercase">Peti</div>
+                <div class="text-sm font-black text-slate-900">Peti #{{ snTrackingResult.crate_number || 1 }}</div>
+                <div class="text-[11px] text-slate-600 font-mono truncate" :title="snTrackingResult.crate_id">{{ snTrackingResult.crate_id }}</div>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
+                <div class="text-[10px] font-semibold text-slate-400 uppercase">Dus</div>
+                <div class="text-sm font-black text-slate-900">Dus #{{ snTrackingResult.box_number || 1 }}</div>
+                <div class="text-[11px] text-slate-600 font-mono truncate" :title="snTrackingResult.box_id">{{ snTrackingResult.box_id }}</div>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
+                <div class="text-[10px] font-semibold text-slate-400 uppercase">Posisi Slot</div>
+                <div class="text-sm font-black text-slate-900">Slot #{{ snTrackingResult.slot_number || 1 }}</div>
+                <div class="text-[11px] text-slate-600 font-medium truncate">{{ snTrackingResult.do_date ? formatDocDate(snTrackingResult.do_date) : snTrackingResult.customer_name }}</div>
               </div>
             </div>
           </div>
@@ -1415,93 +1331,88 @@
           <div v-if="filteredDOList.length > 0"
             class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
             <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs min-w-[950px]">
-                <thead class="bg-slate-50/80 border-b border-slate-200 text-slate-600 font-bold uppercase text-[10px]">
+              <table class="w-full text-left text-xs min-w-[900px]">
+                <thead class="bg-slate-50/90 border-b border-slate-200 text-slate-500 font-bold uppercase text-[10px]">
                   <tr>
-                    <th class="p-3.5 w-12 text-center">No</th>
-                    <th @click="toggleDOSortBy('do_number')" class="p-3.5 cursor-pointer hover:bg-slate-100 transition select-none" title="Klik untuk mengurutkan Nomor Surat Jalan">
+                    <th class="px-3 py-3 w-12 text-center">No</th>
+                    <th @click="toggleDOSortBy('do_number')" class="px-3 py-3 cursor-pointer hover:bg-slate-100 transition select-none" title="Urutkan Nomor Surat Jalan">
                       <div class="flex items-center gap-1.5">
                         <span>No. Surat Jalan</span>
-                        <i v-if="doSortField === 'do_number'" class="fa-solid text-[10px] text-indigo-600" :class="doSortOrder === 'desc' ? 'fa-arrow-down-wide-short' : 'fa-arrow-up-wide-short'"></i>
+                        <i v-if="doSortField === 'do_number'" class="fa-solid text-[10px] text-slate-700" :class="doSortOrder === 'desc' ? 'fa-arrow-down-wide-short' : 'fa-arrow-up-wide-short'"></i>
                         <i v-else class="fa-solid fa-sort text-[10px] text-slate-300"></i>
                       </div>
                     </th>
-                    <th @click="toggleDOSortBy('date')" class="p-3.5 cursor-pointer hover:bg-slate-100 transition select-none" title="Klik untuk membalik urutan tanggal">
+                    <th @click="toggleDOSortBy('date')" class="px-3 py-3 cursor-pointer hover:bg-slate-100 transition select-none" title="Urutkan Tanggal">
                       <div class="flex items-center gap-1.5">
                         <span>Tanggal</span>
-                        <i v-if="doSortField === 'date'" class="fa-solid text-[10px] text-indigo-600" :class="doSortOrder === 'desc' ? 'fa-arrow-down-wide-short' : 'fa-arrow-up-wide-short'"></i>
+                        <i v-if="doSortField === 'date'" class="fa-solid text-[10px] text-slate-700" :class="doSortOrder === 'desc' ? 'fa-arrow-down-wide-short' : 'fa-arrow-up-wide-short'"></i>
                         <i v-else class="fa-solid fa-sort text-[10px] text-slate-300"></i>
                       </div>
                     </th>
-                    <th class="p-3.5">Penerima (Customer)</th>
-                    <th class="p-3.5">Nomor Kontrak</th>
-                    <th class="p-3.5 text-center w-28 whitespace-nowrap">Kuantitas</th>
-                    <th class="p-3.5 text-center w-24 whitespace-nowrap">Peti</th>
-                    <th class="p-3.5 text-center w-36 whitespace-nowrap">Aksi</th>
-                    <th class="p-3.5 text-center w-28 whitespace-nowrap">Jenis SJ</th>
+                    <th class="px-3 py-3">Penerima</th>
+                    <th class="px-3 py-3">Nomor Kontrak</th>
+                    <th class="px-3 py-3 text-center w-24 whitespace-nowrap">Kuantitas</th>
+                    <th class="px-3 py-3 text-center w-24 whitespace-nowrap">Kemasan</th>
+                    <th class="px-3 py-3 text-center w-36 whitespace-nowrap">Aksi</th>
+                    <th class="px-3 py-3 text-center w-20 whitespace-nowrap">Mode</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
-                  <tr v-for="(item, idx) in pagedDOList" :key="item.id" class="hover:bg-slate-50 transition">
-                    <td class="p-3.5 text-center font-bold text-slate-400">
+                  <tr v-for="(item, idx) in pagedDOList" :key="item.id" class="hover:bg-slate-50/80 transition">
+                    <td class="px-3 py-2.5 text-center font-semibold text-slate-400">
                       {{ (pgState.doHistory.page - 1) * pgState.doHistory.size + idx + 1 }}
                     </td>
-                    <td class="p-3.5 font-mono font-black text-red-700">
+                    <td class="px-3 py-2.5 font-mono font-bold text-slate-900 whitespace-nowrap">
                       {{ item.do_number }}
                     </td>
-                    <td class="p-3.5 text-slate-700 font-bold whitespace-nowrap">{{ formatDocDate(item.do_date) }}</td>
-                    <td class="p-3.5">
-                      <div class="font-black text-slate-900">{{ item.customer_name }}</div>
-                      <div class="text-[10px] text-slate-500 line-clamp-1">{{ item.customer_address }}</div>
+                    <td class="px-3 py-2.5 text-slate-600 font-semibold whitespace-nowrap">{{ formatDocDate(item.do_date) }}</td>
+                    <td class="px-3 py-2.5">
+                      <div class="font-bold text-slate-800">{{ item.customer_name }}</div>
+                      <div class="text-[10px] text-slate-400 line-clamp-1 max-w-[200px]">{{ item.customer_address }}</div>
                     </td>
-                    <td class="p-3.5 font-mono text-[11px] text-slate-600 font-bold">{{ item.contract_number }}</td>
-                    <td class="p-3.5 text-center font-bold text-slate-800 whitespace-nowrap">
-                      <span
-                        class="inline-flex items-center justify-center min-w-[96px] bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-1 rounded-lg font-mono text-xs font-bold whitespace-nowrap tracking-wide">
+                    <td class="px-3 py-2.5 font-mono text-[11px] text-slate-500">{{ item.contract_number }}</td>
+                    <td class="px-3 py-2.5 text-center whitespace-nowrap">
+                      <span class="inline-flex items-center justify-center bg-slate-100 text-slate-800 px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold">
                         {{ getDOTotalQuantity(item) }} Unit
                       </span>
                     </td>
-                    <td class="p-3.5 text-center font-bold text-slate-800 whitespace-nowrap">
-                      <span
-                        class="inline-flex items-center justify-center min-w-[80px] bg-slate-100 border border-slate-200 text-slate-800 px-2.5 py-1 rounded-lg font-mono text-xs font-bold whitespace-nowrap">
+                    <td class="px-3 py-2.5 text-center whitespace-nowrap">
+                      <span class="inline-flex items-center justify-center bg-slate-50 border border-slate-200 text-slate-600 px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold">
                         <template v-if="item.package_type === 'box'">{{ getDOBoxCount(item) }} Dus</template>
                         <template v-else-if="item.package_type === 'unit'">{{ getDOTotalQuantity(item) }} Satuan</template>
                         <template v-else>{{ getDOCrateCount(item) }} Peti</template>
                       </span>
                     </td>
-                    <td class="p-3.5 text-center whitespace-nowrap">
-                      <div class="flex items-center justify-center gap-1.5">
-                        <!-- Single Detail Button -->
+                    <td class="px-3 py-2.5 text-center whitespace-nowrap">
+                      <div class="flex items-center justify-center gap-1">
                         <button type="button" @click="openDODetailView(item.id)"
-                          title="Buka Halaman Rincian &amp; Pusat Cetak DO"
-                          class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-xl font-bold text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer">
-                          <i class="fa-solid fa-eye text-xs"></i>
+                          title="Buka Detail &amp; Cetak DO"
+                          class="bg-slate-800 hover:bg-slate-900 text-white px-2.5 py-1 rounded-lg font-semibold text-[11px] transition flex items-center gap-1 cursor-pointer">
+                          <i class="fa-solid fa-eye text-[10px]"></i>
                           <span>Detail</span>
                         </button>
 
-                        <!-- Export Excel per DO -->
                         <button type="button" @click="exportDeliveryOrderExcel(item.id)"
                           title="Export Excel untuk DO ini"
-                          class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded-xl font-bold text-xs transition flex items-center gap-1 cursor-pointer">
-                          <i class="fa-solid fa-file-excel text-xs"></i>
+                          class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-2 py-1 rounded-lg font-semibold text-[11px] transition flex items-center gap-1 cursor-pointer">
+                          <i class="fa-solid fa-file-excel text-emerald-600 text-[10px]"></i>
                           <span>Excel</span>
                         </button>
 
-                        <!-- Hapus DO -->
                         <button type="button" @click="deleteDeliveryOrder(item.id, item.do_number)"
                           title="Hapus Dokumen DO"
-                          class="bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-700 p-2 rounded-xl transition cursor-pointer">
+                          class="text-slate-400 hover:text-rose-600 hover:bg-rose-50 p-1.5 rounded-lg transition cursor-pointer">
                           <i class="fa-solid fa-trash-can text-xs"></i>
                         </button>
                       </div>
                     </td>
 
-                    <!-- Jenis SJ (Hanya lingkaran warna tanpa tulisan) -->
-                    <td class="p-3.5 text-center whitespace-nowrap">
+                    <!-- Mode SJ -->
+                    <td class="px-3 py-2.5 text-center whitespace-nowrap">
                       <div class="inline-flex items-center justify-center"
                         :title="isDOBackdate(item) ? 'Backdate' : 'Realtime'">
-                        <span class="w-3.5 h-3.5 rounded-full inline-block shadow-xs transition-transform hover:scale-110"
-                          :class="isDOBackdate(item) ? 'bg-amber-400 ring-2 ring-amber-300' : 'bg-emerald-500 ring-2 ring-emerald-300'"></span>
+                        <span class="w-2.5 h-2.5 rounded-full inline-block"
+                          :class="isDOBackdate(item) ? 'bg-amber-400 ring-2 ring-amber-200' : 'bg-emerald-500 ring-2 ring-emerald-200'"></span>
                       </div>
                     </td>
                   </tr>
