@@ -779,7 +779,7 @@ class AssemblyController extends Controller
 
             $resumedAt = now();
 
-            $duration = $downtime->paused_at ? $downtime->paused_at->diffInSeconds($resumedAt) : 0;
+            $duration = $downtime->paused_at ? max(0, (int) round($downtime->paused_at->diffInSeconds($resumedAt))) : 0;
 
             $downtime->update([
 

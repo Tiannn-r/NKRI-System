@@ -928,7 +928,7 @@ class WarehouseController extends Controller
 
 
 
-            $elapsedSeconds = max(0, now()->diffInSeconds($activeDt->paused_at));
+            $elapsedSeconds = $activeDt->paused_at ? max(0, (int) round($activeDt->paused_at->diffInSeconds(now()))) : 0;
 
 
 
