@@ -36,11 +36,25 @@ COMMON_FILES = [
 TARGET_FILES = {
     "production": [".env.cpanel-production", ".env.cpanel-staging"],
     "staging": [".env.cpanel-staging"],
+    "vendor": [],
+}
+
+TARGET_COMMON_FILES = {
+    "production": COMMON_FILES,
+    "staging": COMMON_FILES,
+    "vendor": ["composer.json", "composer.lock"],
+}
+
+TARGET_INCLUDE_DIRS = {
+    "production": INCLUDE_DIRS,
+    "staging": INCLUDE_DIRS,
+    "vendor": ["vendor"],
 }
 
 TARGET_OUTPUT = {
     "production": os.path.join(ROOT_DIR, "SOURCE_CODE_SIAP_DEPLOY_CPANEL.zip"),
     "staging": os.path.join(ROOT_DIR, "SOURCE_CODE_SIAP_DEPLOY_STAGING.zip"),
+    "vendor": os.path.join(ROOT_DIR, "UPDATE_VENDOR_LARAVEL13_CPANEL.zip"),
 }
 
 # Pola yang dikecualikan (exclude) dari semua target
@@ -62,7 +76,8 @@ def make_clean_zip(target: str = "production"):
         raise ValueError(f"Target tidak dikenal: {target}. Gunakan 'production' atau 'staging'.")
 
     zip_output = TARGET_OUTPUT[target]
-    include_files = COMMON_FILES + TARGET_FILES[target]
+    include_files = TARGET_COMMON_FILES[target] + TARGET_FILES[target]
+    include_dirs = TARGET_INCLUDE_DIRS[target]
 
     print(f"[INFO] Memulai pembuatan paket deployment cPanel ({target.upper()}): {zip_output}")
 
@@ -83,7 +98,7 @@ def make_clean_zip(target: str = "production"):
                 print(f"  [+] File: {fname}")
 
         # 2. Tambahkan direktori aplikasi
-        for dname in INCLUDE_DIRS:
+        for dname in include_dirs:
             dpath = os.path.join(ROOT_DIR, dname)
             if not os.path.isdir(dpath):
                 continue
@@ -140,14 +155,16 @@ def make_clean_zip(target: str = "production"):
                     total_size += os.path.getsize(full_path)
 
         # Pastikan struktur folder runtime kosong tetap tersedia
-        required_dirs = [
-            "bootstrap/cache/",
-            "storage/app/public/",
-            "storage/framework/cache/data/",
-            "storage/framework/sessions/",
-            "storage/framework/views/",
-            "storage/logs/",
-        ]
+        required_dirs = []
+        if target in ("production", "staging"):
+            required_dirs = [
+                "bootstrap/cache/",
+                "storage/app/public/",
+                "storage/framework/cache/data/",
+                "storage/framework/sessions/",
+                "storage/framework/views/",
+                "storage/logs/",
+            ]
         if target == "staging":
             required_dirs.append("public/uploads/")
 
@@ -169,9 +186,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Buat paket ZIP deployment cPanel (Production / Staging).")
     parser.add_argument(
         "--target",
-        choices=["production", "staging", "both"],
+        choices=["production", "staging", "vendor", "both"],
         default="production",
-        help="Target paket deployment: production, staging, atau both",
+        help="Target paket deployment: production, staging, vendor, atau both",
     )
     args = parser.parse_args()
 
