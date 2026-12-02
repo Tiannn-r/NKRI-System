@@ -218,7 +218,7 @@
     @if(app()->environment('staging'))
     <div class="staging-badge">
       <i class="fa-solid fa-flask"></i>
-      <span>MODE STAGING — SERVER UJI COBA</span>
+      <span>STAGING</span>
     </div>
     @endif
     
@@ -226,37 +226,36 @@
     <div class="brand-header">
       <img src="/emblem.png" alt="Logo" onerror="this.style.display='none'">
       <h1 class="brand-title">FINAL ASSEMBLY</h1>
-      <p class="brand-subtitle">Traceability & Serial Locking</p>
     </div>
 
     <!-- Login Form -->
     <form id="login-form" style="display: flex; flex-direction: column; gap: 16px;">
       <div class="form-group">
-        <label for="login-env-select" class="form-label">Server / Database</label>
+        <label for="login-env-select" class="form-label">Server</label>
         <div class="input-wrapper">
           <i class="fa-solid fa-server input-icon"></i>
           <select id="login-env-select" class="form-input form-select">
             <option value="production" {{ app()->environment('staging') ? '' : 'selected' }}>Production</option>
-            <option value="staging" {{ app()->environment('staging') ? 'selected' : '' }}>Staging (Uji Coba)</option>
+            <option value="staging" {{ app()->environment('staging') ? 'selected' : '' }}>Staging</option>
           </select>
           <i class="fa-solid fa-chevron-down" style="position: absolute; right: 14px; color: #94a3b8; font-size: 12px; pointer-events: none;"></i>
         </div>
       </div>
 
       <div class="form-group">
-        <label for="login-username" class="form-label">Nama Pengguna (Username)</label>
+        <label for="login-username" class="form-label">Username</label>
         <div class="input-wrapper">
           <i class="fa-solid fa-user input-icon"></i>
-          <input type="text" id="login-username" autocomplete="username" placeholder="Masukkan nama pengguna..." required class="form-input">
+          <input type="text" id="login-username" autocomplete="username" required class="form-input">
         </div>
       </div>
 
       <div class="form-group">
-        <label for="login-password" class="form-label">Kata Sandi (Password)</label>
+        <label for="login-password" class="form-label">Password</label>
         <div class="input-wrapper">
           <i class="fa-solid fa-lock input-icon"></i>
-          <input type="password" id="login-password" autocomplete="current-password" placeholder="Masukkan kata sandi..." required class="form-input" style="padding-right: 38px;">
-          <button type="button" id="btn-toggle-pw" class="pw-toggle" title="Lihat/Sembunyikan Kata Sandi">
+          <input type="password" id="login-password" autocomplete="current-password" required class="form-input" style="padding-right: 38px;">
+          <button type="button" id="btn-toggle-pw" class="pw-toggle" title="Lihat/Sembunyikan">
             <i class="fa-solid fa-eye" id="pw-icon"></i>
           </button>
         </div>
@@ -264,7 +263,7 @@
 
       <button type="submit" id="btn-login" class="btn-submit">
         <i class="fa-solid fa-right-to-bracket"></i>
-        <span>MASUK</span>
+        <span>Masuk</span>
       </button>
     </form>
 
@@ -293,7 +292,7 @@
       errEl.textContent = "";
 
       if (!u || !p) {
-        errEl.textContent = "Silakan masukkan username dan password.";
+        errEl.textContent = "Isi username dan password.";
         errEl.classList.remove("hidden");
         return;
       }
@@ -301,7 +300,7 @@
       // Disable button and show spinner to prevent freeze / double clicks
       btn.disabled = true;
       const originalHTML = btn.innerHTML;
-      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Memproses...</span>';
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Proses...</span>';
 
       try {
         const res = await fetch("/api/login", {
@@ -330,19 +329,19 @@
         } else {
           if (json.is_active_elsewhere || res.status === 409) {
             errEl.innerHTML = `
-              <div style="display:flex;flex-direction:column;gap:10px;text-align:left;">
+              <div style="display:flex;flex-direction:column;gap:8px;text-align:left;">
                 <div style="display:flex;align-items:flex-start;gap:8px;">
-                  <i class="fa-solid fa-triangle-exclamation" style="font-size:16px;color:#d97706;margin-top:2px;flex-shrink:0;"></i>
+                  <i class="fa-solid fa-triangle-exclamation" style="font-size:15px;color:#d97706;margin-top:2px;flex-shrink:0;"></i>
                   <div>
-                    <strong style="color:#92400e;">Akun Sedang Aktif di Perangkat Lain!</strong>
-                    <div style="font-size:11px;color:#78350f;margin-top:3px;line-height:1.4;">
-                      Sesi akun ini masih tercatat aktif di perangkat lain. Klik tombol di bawah untuk memutuskan sesi lama dan langsung login ke perangkat ini:
+                    <strong style="color:#92400e;">Akun aktif di perangkat lain</strong>
+                    <div style="font-size:11px;color:#78350f;margin-top:2px;line-height:1.35;">
+                      Masuk di sini akan memutus sesi lama.
                     </div>
                   </div>
                 </div>
                 <button type="button" onclick="handleLogin(true)" style="background:#d97706;hover:background:#b45309;color:#ffffff;border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;transition:background 0.2s;">
                   <i class="fa-solid fa-right-to-bracket"></i>
-                  <span>Paksa Masuk & Putuskan Sesi Lain</span>
+                  <span>Paksa Masuk</span>
                 </button>
               </div>
             `;
@@ -350,7 +349,7 @@
             errEl.style.borderColor = '#fde68a';
             errEl.style.color = '#92400e';
           } else {
-            errEl.innerHTML = '<i class="fa-solid fa-circle-exclamation" style="margin-right:4px;"></i> ' + (json.error || "Username atau Password salah.");
+            errEl.innerHTML = '<i class="fa-solid fa-circle-exclamation" style="margin-right:4px;"></i> ' + (json.error || "Username atau password salah.");
             errEl.style.backgroundColor = '#fef2f2';
             errEl.style.borderColor = '#fecaca';
             errEl.style.color = '#b91c1c';
@@ -360,7 +359,7 @@
           btn.innerHTML = originalHTML;
         }
       } catch (e) {
-        errEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Gagal terhubung ke server. Periksa koneksi Anda.';
+        errEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Koneksi server gagal.';
         errEl.style.backgroundColor = '#fef2f2';
         errEl.style.borderColor = '#fecaca';
         errEl.style.color = '#b91c1c';
@@ -421,7 +420,7 @@
 
           const errEl = qs("#login-error");
           if (errEl) {
-            errEl.textContent = "URL tujuan server belum dikonfigurasi pada file .env.";
+            errEl.textContent = "URL server belum diatur.";
             errEl.classList.remove("hidden");
           }
           envSelect.value = ENV_SWITCH_CONFIG.current;
