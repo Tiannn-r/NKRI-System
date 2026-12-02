@@ -1,3 +1,4 @@
+@include('layouts.staging-banner')
 @verbatim
     <header class="no-print bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-xs">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">

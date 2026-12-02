@@ -84,6 +84,7 @@
 <body class="bg-[#f8fafc] text-slate-800 min-h-screen flex flex-col antialiased selection:bg-red-500 selection:text-white">
 
   <div id="adminApp" v-cloak class="min-h-screen flex flex-col">
+    @include('layouts.staging-banner')
     @verbatim
 
     <!-- ========================================================================= -->
