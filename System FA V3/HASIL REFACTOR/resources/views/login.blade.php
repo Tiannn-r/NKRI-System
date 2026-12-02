@@ -202,13 +202,6 @@
       gap: 7px;
       text-transform: uppercase;
     }
-
-    .form-select {
-      appearance: none;
-      -webkit-appearance: none;
-      cursor: pointer;
-      padding-right: 36px;
-    }
   </style>
 </head>
 <body>
@@ -231,18 +224,6 @@
 
     <!-- Login Form -->
     <form id="login-form" style="display: flex; flex-direction: column; gap: 16px;">
-      <div class="form-group">
-        <label for="login-env-select" class="form-label">Server / Database</label>
-        <div class="input-wrapper">
-          <i class="fa-solid fa-server input-icon"></i>
-          <select id="login-env-select" class="form-input form-select">
-            <option value="production" {{ app()->environment('staging') ? '' : 'selected' }}>Production</option>
-            <option value="staging" {{ app()->environment('staging') ? 'selected' : '' }}>Staging (Uji Coba)</option>
-          </select>
-          <i class="fa-solid fa-chevron-down" style="position: absolute; right: 14px; color: #94a3b8; font-size: 12px; pointer-events: none;"></i>
-        </div>
-      </div>
-
       <div class="form-group">
         <label for="login-username" class="form-label">Nama Pengguna (Username)</label>
         <div class="input-wrapper">
@@ -396,38 +377,8 @@
       });
     }
 
-    // Auto focus & Environment Switcher
-    @php($envSwitchConfig = [
-      'current' => app()->environment('staging') ? 'staging' : 'production',
-      'urls' => [
-        'production' => config('environments.production_url'),
-        'staging' => config('environments.staging_url'),
-      ],
-    ])
-    const ENV_SWITCH_CONFIG = @json($envSwitchConfig);
-
+    // Auto focus
     window.addEventListener("DOMContentLoaded", () => {
-      const envSelect = qs("#login-env-select");
-      if (envSelect) {
-        envSelect.addEventListener("change", () => {
-          const targetEnv = envSelect.value;
-          if (targetEnv === ENV_SWITCH_CONFIG.current) return;
-
-          const baseUrl = (ENV_SWITCH_CONFIG.urls[targetEnv] || "").trim().replace(/\/+$/, "");
-          if (/^https?:\/\//i.test(baseUrl)) {
-            window.location.href = baseUrl + "/login";
-            return;
-          }
-
-          const errEl = qs("#login-error");
-          if (errEl) {
-            errEl.textContent = "URL tujuan server belum dikonfigurasi pada file .env.";
-            errEl.classList.remove("hidden");
-          }
-          envSelect.value = ENV_SWITCH_CONFIG.current;
-        });
-      }
-
       const uInput = qs("#login-username");
       if (uInput) uInput.focus();
     });
